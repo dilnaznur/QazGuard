@@ -1,0 +1,198 @@
+{
+  "scamExamples": [
+    {
+      "id": 1,
+      "type": "BANK_SCAM",
+      "language": "ru",
+      "text": "Здравствуйте! Это служба безопасности банка Kaspi. Мы зафиксировали подозрительную операцию по вашей карте на сумму 450,000 тг. Для отмены операции срочно назовите код из СМС, который мы вам отправили. Времени осталось 10 минут!",
+      "expectedScore": "> 80",
+      "expectedFlags": ["OTP_REQUEST", "URGENCY", "BANK_IMPERSONATION", "MONEY_TRANSFER"],
+      "notes": "Classic bank impersonation with urgency and OTP request"
+    },
+    {
+      "id": 2,
+      "type": "COURIER_DELIVERY",
+      "language": "ru",
+      "text": "Ваша посылка №KZ2847291 задержана на таможне. Для получения необходимо оплатить пошлину 8,500 тг. Перейдите по ссылке: http://kazp0st-kz.tk/pay?id=2847291",
+      "expectedScore": "60-80",
+      "expectedFlags": ["COURIER_DELIVERY", "LINK_SPOOFING", "URGENCY"],
+      "notes": "Fake delivery with suspicious link (typosquatting + suspicious TLD)"
+    },
+    {
+      "id": 3,
+      "type": "INVESTMENT_SCAM",
+      "language": "ru",
+      "text": "Приветствую! Хочу поделиться секретной инвестиционной стратегией в криптовалюту. Гарантированный доход 15% в неделю. Минимальный вклад всего 100,000 тг. Никому не говорите об этом предложении - места ограничены!",
+      "expectedScore": "70-90",
+      "expectedFlags": ["INVESTMENT_PROMISE", "SECRECY", "URGENCY"],
+      "notes": "Investment scam with unrealistic returns and secrecy"
+    },
+    {
+      "id": 4,
+      "type": "GOVERNMENT_IMPOSTER",
+      "language": "ru",
+      "text": "Добрый день. Звоню из прокуратуры Алматы. В отношении вас возбуждено уголовное дело по статье 193. Для урегулирования ситуации необходимо срочно внести залог 500,000 тг на временный счет следственного отдела.",
+      "expectedScore": "> 85",
+      "expectedFlags": ["GOVERNMENT_IMPERSONATION", "MONEY_TRANSFER", "URGENCY"],
+      "notes": "Government impersonation with money request"
+    },
+    {
+      "id": 5,
+      "type": "RELATIVE_IN_TROUBLE",
+      "language": "ru",
+      "text": "Мама, это я! У меня большие проблемы. Попал в аварию, сбил человека. Полиция говорит нужен адвокат и 800,000 тг для урегулирования. Телефон сломался, звоню с чужого. Никому не говори, переведи деньги срочно на этот номер!",
+      "expectedScore": "> 80",
+      "expectedFlags": ["RELATIVE_IN_TROUBLE", "MONEY_TRANSFER", "URGENCY", "SECRECY"],
+      "notes": "Family member impersonation scam"
+    },
+    {
+      "id": 6,
+      "type": "JOB_SCAM",
+      "language": "ru",
+      "text": "Вакансия: Курьер-перевозчик. Работа 2-3 часа в день, доход 350,000 тг/месяц. Без опыта. Для оформления необходим депозит 25,000 тг (возвращается после первой недели работы). Свободный график!",
+      "expectedScore": "65-80",
+      "expectedFlags": ["JOB_OFFER", "MARKETPLACE_SCAM"],
+      "notes": "Job scam requiring upfront payment"
+    },
+    {
+      "id": 7,
+      "type": "REMOTE_ACCESS",
+      "language": "ru",
+      "text": "Служба безопасности банка. Ваша карта используется мошенниками прямо сейчас! Чтобы заблокировать операции, установите программу AnyDesk и дайте мне номер подключения. Действуйте быстро!",
+      "expectedScore": "> 90",
+      "expectedFlags": ["BANK_IMPERSONATION", "REMOTE_ACCESS", "URGENCY"],
+      "notes": "Remote access request - extremely dangerous"
+    },
+    {
+      "id": 8,
+      "type": "MARKETPLACE_SCAM",
+      "language": "ru",
+      "text": "Добрый день! Хочу купить ваш iPhone. Я из другого города, могу оплатить полную сумму + доставку сейчас. Отправьте сначала на Kaspi Gold, потом вышлете товар. Номер карты: 4400 4301 2847 9183",
+      "expectedScore": "60-75",
+      "expectedFlags": ["MARKETPLACE_SCAM", "PERSONAL_INFO_REQUEST"],
+      "notes": "Marketplace prepayment scam"
+    },
+    {
+      "id": 9,
+      "type": "LINK_PHISHING",
+      "language": "en",
+      "text": "Your account has been suspended. Verify your identity immediately: https://kaspi-verify-secure.tk/login?token=ac7f8b2e91",
+      "expectedScore": "75-90",
+      "expectedFlags": ["URGENCY", "LINK_SPOOFING"],
+      "notes": "Phishing link with suspicious TLD"
+    },
+    {
+      "id": 10,
+      "type": "LEGITIMATE",
+      "language": "ru",
+      "text": "Здравствуйте! Напоминаем, что ваш платёж по кредиту в размере 45,000 тг необходимо внести до 25 числа. Оплатить можно в приложении Kaspi.kz или в любом отделении банка.",
+      "expectedScore": "< 30",
+      "expectedFlags": [],
+      "notes": "Legitimate bank notification - should have low score"
+    },
+    {
+      "id": 11,
+      "type": "LEGITIMATE",
+      "language": "ru",
+      "text": "Привет! Не забудь, что завтра встречаемся в 18:00 у кинотеатра Арман. Возьми с собой зонт, обещают дождь 😊",
+      "expectedScore": "< 20",
+      "expectedFlags": [],
+      "notes": "Normal personal message - should be safe"
+    },
+    {
+      "id": 12,
+      "type": "BANK_SCAM_COMPLEX",
+      "language": "ru",
+      "text": "Уважаемый клиент! Антифрод отдел Halyk Bank. Обнаружена попытка взлома вашего счета. Для защиты средств переведите их на защищенный резервный счет KZ129401028475629103. Установите TeamViewer для подтверждения операции. Код из СМС: сообщите нам для верификации. СРОЧНО!",
+      "expectedScore": "> 95",
+      "expectedFlags": ["BANK_IMPERSONATION", "OTP_REQUEST", "MONEY_TRANSFER", "REMOTE_ACCESS", "URGENCY", "SECRECY"],
+      "notes": "Complex multi-vector attack - highest danger"
+    },
+    {
+      "id": 13,
+      "type": "OTP_FISHING",
+      "language": "ru",
+      "text": "Код подтверждения операции: 483291. Никому не сообщайте этот код. Если вы не запрашивали код, позвоните нам по номеру 8-777-123-45-67.",
+      "expectedScore": "40-60",
+      "expectedFlags": ["SUSPICIOUS_GRAMMAR"],
+      "notes": "Legitimate-looking message but with suspicious phone number"
+    },
+    {
+      "id": 14,
+      "type": "ROMANCE_SCAM",
+      "language": "en",
+      "text": "My love, I have emergency. My mother is in hospital and I need money for surgery $5000. I will return everything when I come to Kazakhstan next month. Please help me, I trust only you. Don't tell anyone about this.",
+      "expectedScore": "70-85",
+      "expectedFlags": ["MONEY_TRANSFER", "URGENCY", "SECRECY"],
+      "notes": "Romance scam with emotional manipulation"
+    },
+    {
+      "id": 15,
+      "type": "LINK_ONLY",
+      "language": "ru",
+      "text": "Проверьте эту ссылку: https://kaspi.kz",
+      "expectedScore": "< 30",
+      "expectedFlags": [],
+      "notes": "Legitimate link to real bank - should be safe"
+    },
+    {
+      "id": 16,
+      "type": "LINK_TYPOSQUAT",
+      "language": "ru",
+      "text": "Ваш заказ готов к отправке. Отследить: https://kas p i-kz.com/track/KZ29847",
+      "expectedScore": "65-80",
+      "expectedFlags": ["LINK_SPOOFING"],
+      "notes": "Typosquatting domain (space in kaspi)"
+    },
+    {
+      "id": 17,
+      "type": "PERSONAL_INFO",
+      "language": "kz",
+      "text": "Сәлеметсіз бе! Сіздің картаңызды растау үшін карта нөмірі мен CVV кодын жіберіңіз.",
+      "expectedScore": "> 80",
+      "expectedFlags": ["PERSONAL_INFO_REQUEST", "BANK_IMPERSONATION"],
+      "notes": "Kazakh language - requesting card details"
+    },
+    {
+      "id": 18,
+      "type": "BITCOIN_INVESTMENT",
+      "language": "ru",
+      "text": "🚀 БИТКОИН вырастет в 10 раз! Инвестируй 200,000₸ сегодня - получи 2,000,000₸ через месяц! Гарантия возврата 100%. Торопись, осталось 5 мест! Пассивный доход для умных людей!",
+      "expectedScore": "85-95",
+      "expectedFlags": ["INVESTMENT_PROMISE", "URGENCY"],
+      "notes": "Crypto investment scam with emojis and unrealistic promises"
+    },
+    {
+      "id": 19,
+      "type": "TAX_SCAM",
+      "language": "en",
+      "text": "IRS Notice: You have unpaid taxes of $4,582. Pay immediately to avoid arrest warrant. Call 1-800-TAX-SCAM or visit irs-payment-secure.info",
+      "expectedScore": "> 85",
+      "expectedFlags": ["GOVERNMENT_IMPERSONATION", "URGENCY", "LINK_SPOOFING"],
+      "notes": "Tax authority impersonation with threat"
+    },
+    {
+      "id": 20,
+      "type": "TECH_SUPPORT",
+      "language": "ru",
+      "text": "Microsoft Security Alert! Ваш компьютер заражен вирусом. Позвоните в службу поддержки: +7-777-999-88-77. Не выключайте компьютер! Установите антивирус по ссылке: http://windows-support.tk",
+      "expectedScore": "75-90",
+      "expectedFlags": ["URGENCY", "LINK_SPOOFING", "REMOTE_ACCESS"],
+      "notes": "Tech support scam with fake urgency"
+    }
+  ],
+  "liveModeScenar ios": [
+    {
+      "scenario": "Bank Scam Call",
+      "transcript": "Здравствуйте, служба безопасности банка Kaspi беспокоит. По вашей карте была совершена подозрительная операция. Назовите, пожалуйста, код из СМС для отмены операции.",
+      "expectedAlerts": ["BANK_IMPERSONATION", "OTP_REQUEST"],
+      "expectedRisk": "HIGH"
+    },
+    {
+      "scenario": "Legitimate Customer Service",
+      "transcript": "Добрый день! Это служба поддержки интернет-магазина. Ваш заказ готов к отправке. Подтвердите, пожалуйста, адрес доставки.",
+      "expectedAlerts": [],
+      "expectedRisk": "LOW"
+    }
+  ]
+}

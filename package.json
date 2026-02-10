@@ -1,0 +1,27 @@
+{
+  "name": "qazverify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Anti-fraud detection service with live streaming capabilities",
+  "workspaces": [
+    "frontend",
+    "backend",
+    "ws-server",
+    "shared"
+  ],
+  "scripts": {
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:ws": "npm run dev --workspace=ws-server",
+    "build:frontend": "npm run build --workspace=frontend",
+    "build:backend": "npm run build --workspace=backend",
+    "build:ws": "npm run build --workspace=ws-server",
+    "build:all": "npm run build --workspaces",
+    "deploy:infra": "cd infra && cdk deploy",
+    "deploy:frontend": "cd frontend && vercel --prod",
+    "test": "npm run test --workspaces"
+  },
+  "keywords": ["fraud-detection", "anti-scam", "aws", "streaming", "stt"],
+  "author": "QazVerify Team",
+  "license": "MIT"
+}
